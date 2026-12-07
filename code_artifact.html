@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>مراقبة المصروفات عادل الزغيبي</title>
+
+  <!-- وسوم إعداد التطبيق للآيفون وسفاري (iOS Safari PWA) -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="مصروفات عادل" />
+  <meta id="themeColorMeta" name="theme-color" content="#EEF2F0" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <!-- روابط الأيقونات والـ Manifest التي يتم توليدها ديناميكياً عبر JS -->
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
+  <link id="faviconIcon" rel="icon" type="image/png" href="" />
+  <link id="appManifest" rel="manifest" href="" />
+
+  <!-- خط ترتيل (Tarteel) بوزن Regular مع خطوط نسخ عربية مريحة واحتياطية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400&family=Readex+Pro:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Tarteel"', '"Readex Pro"', '"Amiri"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* استدعاء خط ترتيل (Tarteel Regular) */
+    @font-face {
+      font-family: 'Tarteel';
+      src: url('https://cdn.jsdelivr.net/gh/tarik-b/tarteel-font@main/Tarteel-Regular.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/tarik-b/tarteel-font@main/Tarteel-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+      /* هوية لونية موحدة ومريحة للعين: الأخضر الضبابي فائق الهدوء (#EEF2F0) مع الأخضر الملكي العميق (#133E35) */
+      --royal-green: #133E35;
+      --royal-green-mid: #1E564A;
+      --royal-green-soft: #E3ECE8;
+      --royal-green-tint: #F4F7F6;
+      --bg-page: #EEF2F0;
+      --header-bg: rgba(238, 242, 240, 0.92);
+      --card-surface: #FFFFFF;
+      --surface-sub: #F6F8F7;
+      --border-soft: #DDE5E1;
+      --border-hover: #C8D4CE;
+      --text-main: #182622;
+      --text-muted: #5F706A;
+      --danger-soft: #9E3B3B;
+      --danger-bg: #FAF3F3;
+      --danger-border: #EAD4D4;
+      --slider-track: #DCE3DF;
+    }
+
+    /* الوضع الليلي الملكي الهادئ (#0D1B18) لراحة العين ليلاً */
+    html.dark-theme {
+      --royal-green: #7EC4B2;
+      --royal-green-mid: #96D4C4;
+      --royal-green-soft: #18312B;
+      --royal-green-tint: #152B26;
+      --bg-page: #0D1B18;
+      --header-bg: rgba(13, 27, 24, 0.92);
+      --card-surface: #132521;
+      --surface-sub: #182E29;
+      --border-soft: #213C36;
+      --border-hover: #2E524A;
+      --text-main: #E7EFEA;
+      --text-muted: #93A8A0;
+      --danger-soft: #E07A7A;
+      --danger-bg: #2A1919;
+      --danger-border: #4A2828;
+      --slider-track: #24403A;
+    }
+
+    * {
+      font-family: 'Tarteel', 'Readex Pro', 'Amiri', sans-serif !important;
+      font-weight: 400 !important;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.75;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      padding-bottom: calc(2.5rem + var(--safe-bottom));
+      overscroll-behavior-y: none;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* الترويسة العلوية الهادئة */
+    .calm-header {
+      padding-top: calc(0.9rem + var(--safe-top));
+      background-color: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .calm-card {
+      background-color: var(--card-surface);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 2px 14px -4px rgba(19, 62, 53, 0.05);
+      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .calm-card:hover {
+      border-color: var(--border-hover);
+    }
+
+    .royal-btn {
+      background-color: #133E35;
+      color: #FFFFFF;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .royal-btn:hover {
+      background-color: #1E564A;
+    }
+
+    .royal-btn-soft {
+      background-color: var(--royal-green-soft);
+      color: var(--royal-green);
+      border: 1px solid var(--border-soft);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .royal-btn-soft:hover {
+      filter: brightness(0.97);
+    }
+
+    /* تكييف الألوان في الوضع الليلي للعناصر الداخلية */
+    html.dark-theme .bg-white {
+      background-color: var(--card-surface) !important;
+    }
+    html.dark-theme .bg-\[\#FAF9F6\],
+    html.dark-theme .bg-\[\#F8F7F3\] {
+      background-color: var(--surface-sub) !important;
+    }
+    html.dark-theme .bg-\[\#F2F6F4\],
+    html.dark-theme .bg-\[\#E8F0EE\] {
+      background-color: var(--royal-green-soft) !important;
+    }
+    html.dark-theme .border-\[\#E5E3DC\],
+    html.dark-theme .border-\[\#EAE8E1\],
+    html.dark-theme .border-\[\#EFECE6\],
+    html.dark-theme .border-\[\#DCE7E3\],
+    html.dark-theme .border-\[\#D2E2DD\] {
+      border-color: var(--border-soft) !important;
+    }
+    html.dark-theme .divide-\[\#EFECE6\] > :not([hidden]) ~ :not([hidden]) {
+      border-color: var(--border-soft) !important;
+    }
+    html.dark-theme .text-\[\#133E35\],
+    html.dark-theme .text-\[\#1E564A\] {
+      color: var(--royal-green) !important;
+    }
+    html.dark-theme .text-\[\#1D2B27\] {
+      color: var(--text-main) !important;
+    }
+    html.dark-theme .text-\[\#667570\] {
+      color: var(--text-muted) !important;
+    }
+    html.dark-theme .bg-\[\#EFECE6\] {
+      background-color: var(--slider-track) !important;
+    }
+    html.dark-theme .bg-\[\#FAF3F3\] {
+      background-color: var(--danger-bg) !important;
+    }
+    html.dark-theme .border-\[\#EAD4D4\] {
+      border-color: var(--danger-border) !important;
+    }
+    html.dark-theme .text-\[\#9E3B3B\] {
+      color: var(--danger-soft) !important;
+    }
+
+    /* منع التكبير التلقائي في سفاري عند الضغط على الحقول */
+    input[type="number"],
+    input[type="text"],
+    textarea,
+    select {
+      font-size: 16px !important;
+    }
+
+    /* شريط تمرير ناعم بلون واحد (الأخضر الملكي) */
+    input[type="range"].calm-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      background: var(--slider-track);
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].calm-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--card-surface);
+      border: 2.5px solid var(--royal-green);
+      box-shadow: 0 1px 4px rgba(19, 62, 53, 0.22);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].calm-slider::-webkit-slider-thumb:active {
+      transform: scale(1.1);
+    }
+
+    input[type="range"].calm-slider::-moz-range-thumb {
+      width: 18px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--card-surface);
+      border: 2.5px solid var(--royal-green);
+      box-shadow: 0 1px 4px rgba(19, 62, 53, 0.22);
+      cursor: pointer;
+    }
+
+    input[type="range"].calm-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 24px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 2.5px solid var(--royal-green);
+      box-shadow: 0 1px 4px rgba(19, 62, 53, 0.18);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].calm-slider::-webkit-slider-thumb:active {
+      transform: scale(1.1);
+    }
+
+    input[type="range"].calm-slider::-moz-range-thumb {
+      width: 18px;
+      height: 24px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 2.5px solid var(--royal-green);
+      box-shadow: 0 1px 4px rgba(19, 62, 53, 0.18);
+      cursor: pointer;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #D4D8D5;
+      border-radius: 999px;
+    }
+
+    @keyframes slideDownFade {
+      from {
+        opacity: 0;
+        transform: translateY(-12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-toast {
+      animation: slideDownFade 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-[#E8F0EE] selection:text-[#133E35]">
+
+  <!-- إشعار ذكي عائم أعلى الشاشة -->
+  <div
+    id="smartToastContainer"
+    style="top: calc(0.85rem + var(--safe-top));"
+    class="fixed left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-lg pointer-events-none"
+  ></div>
+
+  <!-- الترويسة العلوية الهادئة والمريحة للعين -->
+  <header class="calm-header sticky top-0 z-30 pb-3.5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- زر فتح قائمة التحليلات اليمنى على الجوال -->
+        <button
+          onclick="toggleAnalyticsDrawer(true)"
+          title="التحليلات المالية والتقديرات"
+          class="lg:hidden p-2.5 rounded-2xl royal-btn-soft active:scale-95 flex items-center gap-1.5"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+          <span class="text-xs hidden sm:inline">التحليلات</span>
+        </button>
+
+        <!-- شعار المحفظة بالأخضر الملكي -->
+        <div class="w-11 h-11 rounded-2xl bg-[#133E35] text-[#F8F7F3] flex items-center justify-center shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a2.25 2.25 0 00-2.25-2.25H15a3 3 0 11-6 0H5.25A2.25 2.25 0 003 12m18 0v6a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18v-6m18 0V9M3 12V9m18 0a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 9m18 0V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v3" />
+          </svg>
+        </div>
+
+        <div>
+          <h1 class="text-lg sm:text-xl text-[#133E35] leading-snug">مراقبة المصروفات عادل الزغيبي</h1>
+          <p class="text-xs text-[#667570] flex items-center gap-1.5">
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#133E35]"></span>
+            محفظة شخصية هادئة • حفظ تلقائي
+          </p>
+        </div>
+      </div>
+
+      <!-- أزرار التحكم الهادئة بلون موحد -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- زر التبديل بين الخلفية النهارية الهادئة والخلفية الليلية الهادئة -->
+        <button id="themeToggleBtn" onclick="toggleCalmTheme()" title="تبديل الخلفية النهارية / الليلية" class="px-3 py-2 text-xs text-[#133E35] bg-white hover:bg-[#F2F6F4] border border-[#E5E3DC] rounded-xl transition active:scale-95 flex items-center gap-1.5">
+          <span id="themeToggleIcon">🌙</span>
+          <span id="themeToggleLabel" class="hidden sm:inline">وضع ليلي</span>
+        </button>
+
+        <!-- زر النسخ الاحتياطي -->
+        <button onclick="openBackupModal()" title="نسخ احتياطي واستعادة البيانات" class="px-3 py-2 text-xs text-[#133E35] bg-white hover:bg-[#F2F6F4] border border-[#E5E3DC] rounded-xl transition active:scale-95 flex items-center gap-1.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#133E35]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+          </svg>
+          <span class="hidden sm:inline">النسخ الاحتياطي</span>
+        </button>
+
+        <!-- زر نسخ التقرير -->
+        <button onclick="copyMonthlyReport()" title="نسخ تقرير الشهر" class="px-3 py-2 text-xs text-[#133E35] bg-white hover:bg-[#F2F6F4] border border-[#E5E3DC] rounded-xl transition active:scale-95 flex items-center gap-1.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#133E35]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+          </svg>
+          <span class="hidden md:inline">نسخ التقرير</span>
+        </button>
+
+        <!-- زر تثبيت الآيفون -->
+        <button onclick="openSafariGuideModal()" title="تثبيت كتطبيق على الآيفون" class="p-2 text-[#133E35] bg-white hover:bg-[#F2F6F4] border border-[#E5E3DC] rounded-xl transition active:scale-95">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+        </button>
+
+        <!-- زر بداية شهر جديد -->
+        <button onclick="openResetModal()" class="px-3 py-2 text-xs text-[#9E3B3B] bg-[#FAF3F3] hover:bg-[#F4E7E7] border border-[#EAD4D4] rounded-xl transition active:scale-95 flex items-center gap-1.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>شهر جديد</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- خلفية معتمة للقائمة الجانبية على الجوال -->
+  <div
+    id="drawerBackdrop"
+    onclick="toggleAnalyticsDrawer(false)"
+    class="fixed inset-0 bg-[#133E35]/25 backdrop-blur-xs z-40 hidden lg:hidden transition-opacity"
+  ></div>
+
+  <!-- الحاوية الرئيسية بنظام العمودين (القائمة اليمنى للتحليلات + المحتوى الرئيسي) -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-col lg:flex-row items-start gap-6">
+
+    <!-- القائمة الجانبية اليمنى: التحليلات المالية والتقديرات العامة -->
+    <aside
+      id="analyticsSidebar"
+      class="fixed lg:sticky top-0 lg:top-24 right-0 z-50 lg:z-20 h-full lg:h-[calc(100vh-7rem)] w-[86%] max-w-sm lg:w-80 xl:w-[340px] shrink-0 bg-[#F8F7F3] lg:bg-transparent transform translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out overflow-y-auto custom-scrollbar p-4 lg:p-0 shadow-xl lg:shadow-none"
+    >
+      <div class="calm-card rounded-3xl p-5 space-y-5">
+        <!-- عنوان القائمة اليمنى -->
+        <div class="flex items-center justify-between pb-3.5 border-b border-[#EFECE6]">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-2xl bg-[#E8F0EE] text-[#133E35] flex items-center justify-center shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-base text-[#133E35]">التحليلات المالية والتقديرات</h2>
+              <p class="text-xs text-[#667570]">قراءة هادئة لأداء مصروفك الشهري</p>
+            </div>
+          </div>
+          <button onclick="toggleAnalyticsDrawer(false)" class="lg:hidden p-2 rounded-xl text-[#667570] hover:bg-[#F2F6F4]">✕</button>
+        </div>
+
+        <!-- 1. مؤشر الصحة المالية -->
+        <div id="healthStatusBox" class="rounded-2xl p-4 bg-[#F2F6F4] border border-[#DCE7E3] space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-[#667570]">تقييم الوضع المالي</span>
+            <span id="healthBadge" class="px-2.5 py-0.5 rounded-full text-xs bg-[#133E35] text-white">متوازن ومستقر</span>
+          </div>
+          <p id="healthDescription" class="text-xs text-[#1D2B27] leading-relaxed">
+            أداؤك المالي هادئ ومنضبط؛ استهلاكك ضمن الحدود الآمنة وفائضك الادخاري محفوظ.
+          </p>
+        </div>
+
+        <!-- 2. معدل الصرف اليومي والتقدير لنهاية الشهر -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-2xl p-3.5 bg-[#FAF9F6] border border-[#EAE8E1]">
+            <span class="text-xs text-[#667570] block mb-1">معدل صرفك اليومي</span>
+            <p class="text-lg text-[#133E35]"><span id="dailyAvgSpent">0</span> <span class="text-xs text-[#667570]">ر.س/يوم</span></p>
+            <span class="text-[11px] text-[#667570] mt-1 block">الحد الآمن: <span id="safeDailyLimit" class="text-[#133E35]">22</span> ر.س</span>
+          </div>
+
+          <div class="rounded-2xl p-3.5 bg-[#FAF9F6] border border-[#EAE8E1]">
+            <span class="text-xs text-[#667570] block mb-1">التقدير لنهاية الشهر</span>
+            <p class="text-lg text-[#133E35]"><span id="projectedMonthSpend">0</span> <span class="text-xs text-[#667570]">ر.س</span></p>
+            <span id="projectedSurplusNote" class="text-[11px] text-[#1E564A] mt-1 block">فائض متوقع: 840 ر.س</span>
+          </div>
+        </div>
+
+        <!-- 3. تقدير طلعات الخميس والجمعة القادمة -->
+        <div class="rounded-2xl p-4 bg-[#F2F6F4] border border-[#DCE7E3] space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-[#133E35]">تقدير طلعات الويكند القادمة</span>
+            <span class="text-xs text-[#1E564A] bg-white px-2 py-0.5 rounded-lg border border-[#DCE7E3]" id="remainingWeekendsCount">4 أيام ويكند</span>
+          </div>
+          <p class="text-xs text-[#1D2B27] leading-relaxed" id="weekendAllowanceText">
+            بناءً على المتبقي في بند الطلعات، تقدر تصرف حتى <span class="text-[#133E35] underline decoration-[#133E35]/30">45 ر.س</span> في كل طلعة خميس وجمعة قادمة.
+          </p>
+        </div>
+
+        <!-- 4. نسبة كل بند من الدخل بتدرجات الأخضر الملكي الهادئة -->
+        <div class="space-y-3 pt-1">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-[#133E35]">توزيع البنود من دخلك (<span id="sidebarIncomeRef">840</span> ر.س)</span>
+          </div>
+          <div id="sidebarCategoryBreakdown" class="space-y-3">
+            <!-- يتم توليدها تلقائياً -->
+          </div>
+        </div>
+
+        <!-- 5. خلاصة وتقدير عام -->
+        <div class="pt-3 border-t border-[#EFECE6]">
+          <div class="flex items-start gap-2.5 text-xs text-[#1D2B27] bg-[#FAF9F6] border border-[#EAE8E1] rounded-2xl p-3.5">
+            <span class="text-sm shrink-0">🌿</span>
+            <p id="generalForecastTip" class="leading-relaxed">
+              تبقى <span id="daysLeftInMonthText" class="text-[#133E35]">23 يوم</span> على نهاية الشهر؛ التزامك بالحد اليومي يضمن لك ادخار <span id="targetSavingsSidebar" class="text-[#133E35]">172 ر.س</span> صافية.
+            </p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-1 w-full min-w-0 space-y-5">
+
+      <!-- زر مختصر لفتح التحليلات على الجوال فقط -->
+      <div class="lg:hidden">
+        <button
+          onclick="toggleAnalyticsDrawer(true)"
+          class="w-full calm-card rounded-2xl px-4 py-3.5 flex items-center justify-between text-right active:scale-[0.99] transition"
+        >
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-[#E8F0EE] text-[#133E35] flex items-center justify-center text-sm">📊</span>
+            <div>
+              <span class="text-sm text-[#133E35] block">التحليلات المالية والتقديرات العامة</span>
+              <span id="mobileAnalyticsTeaser" class="text-xs text-[#667570]">الحد اليومي الآمن وتقدير طلعات الويكند</span>
+            </div>
+          </div>
+          <span class="text-xs text-[#133E35] bg-[#E8F0EE] px-3 py-1.5 rounded-xl">عرض ←</span>
+        </button>
+      </div>
+
+      <!-- 1. بطاقة الملخص العلوي والدخل والشريط الموحد -->
+      <section class="calm-card rounded-3xl p-5 sm:p-6 space-y-5">
+        
+        <!-- الدخل الشهري -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#EFECE6]">
+          <div>
+            <span class="text-xs text-[#667570] block">الدخل أو المكافأة الشهرية</span>
+            <span class="text-sm text-[#1D2B27]">تقدر تعدل دخلك في أي وقت ويتحدث الفائض تلقائياً</span>
+          </div>
+          <div class="flex items-center gap-2 bg-[#FAF9F6] border border-[#E5E3DC] rounded-2xl px-4 py-2 focus-within:border-[#133E35] transition self-start sm:self-auto">
+            <label for="incomeInput" class="text-xs text-[#667570]">الدخل:</label>
+            <input
+              type="number"
+              id="incomeInput"
+              inputmode="decimal"
+              min="0"
+              step="10"
+              value="840"
+              onchange="updateIncome(this.value)"
+              oninput="updateIncome(this.value)"
+              class="w-24 bg-transparent text-left text-base text-[#133E35] focus:outline-none"
+            />
+            <span class="text-xs text-[#667570]">ر.س</span>
+          </div>
+        </div>
+
+        <!-- بطاقات الملخص الأربع بتدرجات الأخضر الملكي الهادئ فقط -->
+        <div class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bg-[#FAF9F6] rounded-2xl p-4 border border-[#EAE8E1]">
+            <p class="text-xs text-[#667570] mb-1">الميزانية المخصصة</p>
+            <p class="text-xl sm:text-2xl text-[#1D2B27]"><span id="summaryAllocated">668</span> <span class="text-xs text-[#667570]">ر.س</span></p>
+          </div>
+
+          <div class="bg-[#FAF9F6] rounded-2xl p-4 border border-[#EAE8E1]">
+            <p class="text-xs text-[#667570] mb-1">المصروف الفعلي</p>
+            <p class="text-xl sm:text-2xl text-[#1D2B27]"><span id="summarySpent">0</span> <span class="text-xs text-[#667570]">ر.س</span></p>
+          </div>
+
+          <div class="bg-[#F2F6F4] rounded-2xl p-4 border border-[#DCE7E3]">
+            <p class="text-xs text-[#1E564A] mb-1">المتبقي من الميزانية</p>
+            <p class="text-xl sm:text-2xl text-[#133E35]"><span id="summaryRemaining">668</span> <span class="text-xs text-[#1E564A]">ر.س</span></p>
+          </div>
+
+          <div id="surplusCard" class="bg-[#E8F0EE] rounded-2xl p-4 border border-[#D2E2DD] transition-colors">
+            <p id="surplusLabel" class="text-xs text-[#133E35] mb-1">صافي الفائض / الادخار</p>
+            <p id="surplusValueWrap" class="text-xl sm:text-2xl text-[#133E35]"><span id="summarySurplus">172</span> <span class="text-xs">ر.س</span></p>
+          </div>
+        </div>
+
+        <!-- شريط التقدم الأفقي بدرجات الأخضر الملكي المتناغمة -->
+        <div class="space-y-2 pt-1">
+          <div class="flex items-center justify-between text-xs text-[#667570]">
+            <span>توزيع الميزانية على البنود الأربعة</span>
+            <span id="totalRatioText" class="text-[#133E35]">مخصص 80% من الدخل</span>
+          </div>
+          <div id="stackedBudgetBar" class="w-full h-3 bg-[#EFECE6] rounded-full overflow-hidden flex transition-all duration-300">
+            <!-- يتم تعبئة الأقسام بدرجات الأخضر الملكي عبر JS -->
+          </div>
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5 pt-1 text-xs text-[#667570]" id="legendContainer">
+            <!-- يتم تعبئتها تلقائياً -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. قسم تسجيل مصروف جديد -->
+      <section class="calm-card rounded-3xl p-5 sm:p-6">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-2xl bg-[#E8F0EE] text-[#133E35] flex items-center justify-center text-lg shrink-0">+</span>
+            <div>
+              <h2 class="text-base sm:text-lg text-[#133E35]">تسجيل مصروف جديد</h2>
+              <p class="text-xs text-[#667570]">اختر البند واكتب المبلغ وراح يخصمه ويعلمك بالباقي فوراً</p>
+            </div>
+          </div>
+
+          <!-- زر سريع لخصم شحن النت -->
+          <button
+            type="button"
+            id="quickInternetBtn"
+            onclick="quickDeductInternet()"
+            class="px-3.5 py-2 rounded-2xl royal-btn-soft active:scale-95 text-xs flex items-center gap-1.5 shrink-0"
+          >
+            <span>⚡</span>
+            <span>خصم النت (138 ر.س)</span>
+          </button>
+        </div>
+
+        <form id="expenseForm" onsubmit="handleAddExpense(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
+            <!-- اختيار الفئة -->
+            <div class="sm:col-span-5">
+              <label for="expenseCategory" class="block text-xs text-[#667570] mb-1.5">وين صرفت المبلغ؟</label>
+              <select id="expenseCategory" class="w-full h-12 px-3.5 rounded-2xl bg-[#FAF9F6] border border-[#E5E3DC] text-[#1D2B27] focus:outline-none focus:border-[#133E35] focus:bg-white transition">
+                <option value="hangouts">الطلعات (مطاعم وقهوة)</option>
+                <option value="internet">الالتزامات الثابتة (شحن النت)</option>
+                <option value="groceries">مقاضي البيت (سناكات)</option>
+                <option value="personal">المستلزمات الشخصية (شامبو، ملابس، شماغ)</option>
+              </select>
+            </div>
+
+            <!-- إدخال المبلغ -->
+            <div class="sm:col-span-3">
+              <label for="expenseAmount" class="block text-xs text-[#667570] mb-1.5">المبلغ (ر.س)</label>
+              <div class="relative">
+                <input
+                  type="number"
+                  id="expenseAmount"
+                  inputmode="decimal"
+                  placeholder="مثال: 50"
+                  min="0.5"
+                  step="any"
+                  required
+                  class="w-full h-12 pl-11 pr-3.5 rounded-2xl bg-[#FAF9F6] border border-[#E5E3DC] text-[#133E35] focus:outline-none focus:border-[#133E35] focus:bg-white transition"
+                />
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-[#667570]">ر.س</span>
+              </div>
+            </div>
+
+            <!-- وصف اختياري -->
+            <div class="sm:col-span-4">
+              <label for="expenseNote" class="block text-xs text-[#667570] mb-1.5">وصف سريع (اختياري)</label>
+              <input
+                type="text"
+                id="expenseNote"
+                placeholder="قهوة الخميس، عشاء، شماغ..."
+                class="w-full h-12 px-3.5 rounded-2xl bg-[#FAF9F6] border border-[#E5E3DC] text-[#1D2B27] focus:outline-none focus:border-[#133E35] focus:bg-white transition"
+              />
+            </div>
+          </div>
+
+          <!-- أزرار الاختصار السريعة + زر الحفظ -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs text-[#667570] ml-1">اختصارات:</span>
+              <button type="button" onclick="quickAddAmount(15)" class="px-3.5 py-2 rounded-xl bg-[#FAF9F6] hover:bg-[#E8F0EE] hover:text-[#133E35] border border-[#E5E3DC] text-[#1D2B27] text-xs transition active:scale-95">+15 ر.س</button>
+              <button type="button" onclick="quickAddAmount(25)" class="px-3.5 py-2 rounded-xl bg-[#FAF9F6] hover:bg-[#E8F0EE] hover:text-[#133E35] border border-[#E5E3DC] text-[#1D2B27] text-xs transition active:scale-95">+25 ر.س</button>
+              <button type="button" onclick="quickAddAmount(50)" class="px-3.5 py-2 rounded-xl bg-[#FAF9F6] hover:bg-[#E8F0EE] hover:text-[#133E35] border border-[#E5E3DC] text-[#1D2B27] text-xs transition active:scale-95">+50 ر.س</button>
+              <button type="button" onclick="quickAddAmount(100)" class="px-3.5 py-2 rounded-xl bg-[#FAF9F6] hover:bg-[#E8F0EE] hover:text-[#133E35] border border-[#E5E3DC] text-[#1D2B27] text-xs transition active:scale-95">+100 ر.س</button>
+            </div>
+
+            <button type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl royal-btn active:scale-[0.98] text-sm flex items-center justify-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>تسجيل المصروف</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 3. بطاقات الفئات الأربع التفصيلية -->
+      <section class="space-y-3.5">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-base sm:text-lg text-[#133E35]">تفاصيل البنود والمتبقي لك</h2>
+          <span class="text-xs text-[#667570]">تقدر تعدل حد كل بند من المؤشر</span>
+        </div>
+
+        <div id="categoriesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- يتم توليد بطاقات الفئات الأربع ديناميكياً عبر JS -->
+        </div>
+      </section>
+
+      <!-- 4. سجل العمليات والمصروفات المسجلة -->
+      <section class="calm-card rounded-3xl p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg text-[#133E35]">سجل مصاريفك الأخيرة</h2>
+            <p class="text-xs text-[#667570]">تقدر تحذف أي عملية سجلتها بالخطأ ويرجع مبلغها لرصيدك فوراً</p>
+          </div>
+          <span id="transactionsCountBadge" class="px-3 py-1 rounded-full bg-[#E8F0EE] text-[#133E35] text-xs">0 عمليات</span>
+        </div>
+
+        <div id="transactionsList" class="divide-y divide-[#EFECE6]">
+          <!-- يتم عرض السجل هنا -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- نافذة النسخ الاحتياطي واستعادة البيانات -->
+  <div id="backupModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#133E35]/30 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-xl border border-[#E5E3DC] animate-toast space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base text-[#133E35]">النسخ الاحتياطي واستعادة البيانات</h3>
+          <p class="text-xs text-[#667570]">احفظ نسخة من أرقامك أو استعدها عند تحديث الرابط</p>
+        </div>
+        <button onclick="closeBackupModal()" class="p-2 rounded-xl text-[#667570] hover:bg-[#F2F6F4]">✕</button>
+      </div>
+
+      <div class="space-y-2">
+        <label class="text-xs text-[#667570] block">كود بياناتك الحالية:</label>
+        <textarea
+          id="backupDataField"
+          rows="4"
+          class="w-full p-3 rounded-2xl bg-[#FAF9F6] border border-[#E5E3DC] text-xs text-[#1D2B27] focus:outline-none focus:border-[#133E35]"
+          placeholder="اضغط نسخ لحفظ الكود، أو الصق كود سابق هنا لاستعادته..."
+        ></textarea>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="copyBackupCode()" class="py-2.5 px-3 rounded-xl royal-btn text-xs transition">
+          نسخ كود البيانات
+        </button>
+        <button onclick="restoreBackupCode()" class="py-2.5 px-3 rounded-xl royal-btn-soft text-xs transition">
+          استعادة من الكود
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة إرشادات إضافة التطبيق إلى الشاشة الرئيسية في الآيفون -->
+  <div id="safariGuideModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#133E35]/30 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-xl border border-[#E5E3DC] animate-toast">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-[#E8F0EE] text-[#133E35] flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base text-[#133E35]">تثبيت التطبيق على شاشة الآيفون</h3>
+            <p class="text-xs text-[#667570]">يفتح معك بأيقونة مستقلة بدون شريط سفاري</p>
+          </div>
+        </div>
+        <button onclick="closeSafariGuideModal()" class="p-2 rounded-xl text-[#667570] hover:bg-[#F2F6F4]">✕</button>
+      </div>
+
+      <ol class="space-y-3 text-sm text-[#1D2B27] bg-[#FAF9F6] p-4 rounded-2xl border border-[#EAE8E1] mb-5">
+        <li class="flex items-start gap-2.5">
+          <span class="w-6 h-6 rounded-full royal-btn text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+          <span>افتح رابط الموقع في متصفح Safari على الآيفون.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="w-6 h-6 rounded-full royal-btn text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+          <span>اضغط على أيقونة المشاركة (Share) في أسفل الشاشة.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="w-6 h-6 rounded-full royal-btn text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+          <span>اختر "إضافة إلى الصفحة الرئيسية" (Add to Home Screen) ثم اضغط إضافة.</span>
+        </li>
+      </ol>
+
+      <button onclick="closeSafariGuideModal()" class="w-full py-3 rounded-2xl royal-btn text-sm transition">
+        فهمت، يعطيك العافية
+      </button>
+    </div>
+  </div>
+
+  <!-- نافذة تأكيد بدء شهر جديد -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#133E35]/30 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-xl border border-[#E5E3DC] animate-toast">
+      <div class="w-12 h-12 rounded-2xl bg-[#FAF3F3] text-[#9E3B3B] flex items-center justify-center mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+      </div>
+      <h3 class="text-lg text-[#133E35] mb-1">بدء شهر جديد؟</h3>
+      <p class="text-sm text-[#667570] leading-relaxed mb-6">
+        راح يتم تصفير جميع المصروفات المسجلة حالياً وإرجاع الأرصدة المتبقية كاملة لبداية الشهر، مع الإبقاء على تقسيمة ميزانيتك (360، 138، 70، 100) كما هي.
+      </p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button onclick="closeResetModal()" class="px-4 py-2.5 rounded-xl bg-[#FAF9F6] hover:bg-[#EFECE6] text-[#1D2B27] text-sm transition">إلغاء</button>
+        <button onclick="confirmNewMonth()" class="px-5 py-2.5 rounded-xl bg-[#9E3B3B] hover:bg-[#862F2F] text-white text-sm transition">نعم، صفّر المصاريف</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 1. توليد أيقونة التطبيق للآيفون (180x180) باللون الأخضر الملكي الهادئ والعاجي
+     */
+    function setupIOSPWA() {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 180;
+        canvas.height = 180;
+        const ctx = canvas.getContext('2d');
+
+        // خلفية بالأخضر الملكي الهادئ
+        ctx.fillStyle = '#133E35';
+        ctx.fillRect(0, 0, 180, 180);
+
+        // إطار داخلي ناعم باللون العاجي
+        ctx.strokeStyle = 'rgba(248, 247, 243, 0.25)';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(16, 16, 148, 148, 32);
+        ctx.stroke();
+
+        // رسم محفظة أنيقة باللون العاجي
+        ctx.fillStyle = '#F8F7F3';
+        ctx.beginPath();
+        ctx.roundRect(46, 54, 88, 64, 16);
+        ctx.fill();
+
+        // قفل المحفظة الجانبي
+        ctx.fillStyle = '#133E35';
+        ctx.beginPath();
+        ctx.roundRect(106, 78, 32, 20, 8);
+        ctx.fill();
+
+        ctx.fillStyle = '#F8F7F3';
+        ctx.beginPath();
+        ctx.arc(116, 88, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        // نص مختصر أسفل الأيقونة
+        ctx.fillStyle = '#F8F7F3';
+        ctx.font = '16px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('مصروفاتي', 90, 145);
+
+        const iconDataUrl = canvas.toDataURL('image/png');
+        document.getElementById('appleTouchIcon').setAttribute('href', iconDataUrl);
+        document.getElementById('faviconIcon').setAttribute('href', iconDataUrl);
+
+        const manifest = {
+          name: 'مراقبة المصروفات عادل الزغيبي',
+          short_name: 'مصروفات عادل',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#EEF2F0',
+          theme_color: '#EEF2F0',
+          dir: 'rtl',
+          lang: 'ar',
+          icons: [
+            {
+              src: iconDataUrl,
+              sizes: '180x180',
+              type: 'image/png'
+            }
+          ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        document.getElementById('appManifest').setAttribute('href', manifestUrl);
+      } catch (e) {
+        console.warn('تعذر توليد أيقونة PWA:', e);
+      }
+    }
+
+    /**
+     * مفتاح التخزين المحلي لحفظ بيانات عادل الزغيبي تلقائياً
+     */
+    const STORAGE_KEY = 'adel_alzughaibi_calm_emerald_v4';
+
+    /**
+     * تدرجات الأخضر الملكي الهادئة للبنود الأربعة (بدون دمج ألوان متضاربة)
+     */
+    const MONOCHROME_GREEN_SHADES = {
+      hangouts: '#133E35',   // أخضر ملكي عميق
+      internet: '#24594E',   // أخضر ملكي متوسط
+      groceries: '#467A6E',  // أخضر حكيم هادئ
+      personal: '#739E94'    // أخضر ضبابي ناعم
+    };
+
+    /**
+     * الإعدادات الافتراضية المعتمدة بناءً على تقسيمة عادل
+     */
+    const DEFAULT_STATE = {
+      income: 840,
+      categories: [
+        {
+          id: 'hangouts',
+          name: 'الطلعات (مطاعم وقهوة)',
+          subtitle: 'طلعات الويكند (خميس وجمعة)',
+          budget: 360,
+          maxSlider: 800,
+          step: 10,
+          color: '#133E35',
+        },
+        {
+          id: 'internet',
+          name: 'الالتزامات الثابتة',
+          subtitle: 'شحن النت الشهري',
+          budget: 138,
+          maxSlider: 500,
+          step: 1,
+          color: '#24594E',
+        },
+        {
+          id: 'groceries',
+          name: 'مقاضي البيت',
+          subtitle: 'مقاضي خفيفة وسناكات',
+          budget: 70,
+          maxSlider: 400,
+          step: 5,
+          color: '#467A6E',
+        },
+        {
+          id: 'personal',
+          name: 'المستلزمات الشخصية',
+          subtitle: 'شامبو، ملابس، وشماغ',
+          budget: 100,
+          maxSlider: 600,
+          step: 10,
+          color: '#739E94',
+        }
+      ],
+      transactions: []
+    };
+
+    let appState = loadState();
+
+    /**
+     * تحميل البيانات من localStorage (مع ترحيل البيانات السابقة تلقائياً إن وجدت)
+     */
+    function loadState() {
+      try {
+        const saved =
+          localStorage.getItem(STORAGE_KEY) ||
+          localStorage.getItem('adel_alzughaibi_luxury_tracker_v3') ||
+          localStorage.getItem('adel_alzughaibi_expense_tracker_v2') ||
+          localStorage.getItem('adel_alzughaibi_expense_tracker_v1');
+
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.categories) && Array.isArray(parsed.transactions)) {
+            parsed.categories = parsed.categories.map(cat => ({
+              ...cat,
+              color: MONOCHROME_GREEN_SHADES[cat.id] || '#133E35'
+            }));
+            return parsed;
+          }
+        }
+      } catch (err) {
+        console.error('خطأ في قراءة البيانات المحفوظة:', err);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    /**
+     * حفظ البيانات تلقائياً في localStorage
+     */
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        console.error('خطأ في حفظ البيانات:', err);
+      }
+    }
+
+    /**
+     * فتح وإغلاق قائمة التحليلات اليمنى على الجوال
+     */
+    function toggleAnalyticsDrawer(open) {
+      const sidebar = document.getElementById('analyticsSidebar');
+      const backdrop = document.getElementById('drawerBackdrop');
+      if (open) {
+        sidebar.classList.remove('translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    /**
+     * حساب إجمالي المصروف لفئة محددة
+     */
+    function getCategorySpent(categoryId) {
+      return appState.transactions
+        .filter(t => t.categoryId === categoryId)
+        .reduce((sum, t) => sum + Number(t.amount), 0);
+    }
+
+    /**
+     * تنسيق الأرقام
+     */
+    function formatNum(num) {
+      return Number.isInteger(num) ? num : Number(num.toFixed(2));
+    }
+
+    /**
+     * تحديث الدخل الشهري
+     */
+    function updateIncome(val) {
+      const parsed = parseFloat(val);
+      appState.income = isNaN(parsed) || parsed < 0 ? 0 : parsed;
+      saveState();
+      renderSummary();
+      renderAnalyticsSidebar();
+    }
+
+    /**
+     * تحديث ميزانية فئة معينة
+     */
+    function updateCategoryBudget(categoryId, newBudget) {
+      const cat = appState.categories.find(c => c.id === categoryId);
+      if (!cat) return;
+      const parsed = parseFloat(newBudget);
+      cat.budget = isNaN(parsed) || parsed < 0 ? 0 : parsed;
+      saveState();
+      renderAll();
+    }
+
+    /**
+     * إضافة مبلغ سريع لحقل المبلغ
+     */
+    function quickAddAmount(amount) {
+      const input = document.getElementById('expenseAmount');
+      const current = parseFloat(input.value) || 0;
+      input.value = current + amount;
+      input.focus();
+    }
+
+    /**
+     * خصم شحن النت الشهري بضغطة زر واحدة
+     */
+    function quickDeductInternet() {
+      const internetCat = appState.categories.find(c => c.id === 'internet');
+      if (!internetCat) return;
+
+      const amountToDeduct = internetCat.budget || 138;
+      const newTx = {
+        id: 'tx_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
+        categoryId: 'internet',
+        amount: amountToDeduct,
+        note: 'شحن النت الشهري',
+        timestamp: new Date().toISOString()
+      };
+
+      appState.transactions.unshift(newTx);
+      saveState();
+      renderAll();
+
+      const remaining = formatNum(internetCat.budget - getCategorySpent('internet'));
+      if (remaining === 0) {
+        showSmartToast(`تم خصم ${amountToDeduct} ر.س لشحن النت الشهري — تم سداد البند بالكامل (المتبقي 0 ر.س).`, 'success');
+      } else if (remaining > 0) {
+        showSmartToast(`تم خصم ${amountToDeduct} ر.س لشحن النت — ترا باقي لك ${remaining} ر.س في هذا البند.`, 'success');
+      } else {
+        showSmartToast(`تم خصم ${amountToDeduct} ر.س لشحن النت — تنبيه: تجاوزت ميزانية النت بـ ${Math.abs(remaining)} ر.س.`, 'danger');
+      }
+    }
+
+    /**
+     * معالجة تسجيل مصروف جديد وعرض التنبيه الذكي بالمتبقي
+     */
+    function handleAddExpense(e) {
+      e.preventDefault();
+      const categoryId = document.getElementById('expenseCategory').value;
+      const amountInput = document.getElementById('expenseAmount');
+      const noteInput = document.getElementById('expenseNote');
+
+      const amount = parseFloat(amountInput.value);
+      if (isNaN(amount) || amount <= 0) {
+        showSmartToast('الرجاء إدخال مبلغ صحيح أكبر من صفر.', 'warning');
+        return;
+      }
+
+      const category = appState.categories.find(c => c.id === categoryId);
+      if (!category) return;
+
+      const noteText = noteInput.value.trim() || category.subtitle;
+
+      const newTx = {
+        id: 'tx_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
+        categoryId: category.id,
+        amount: amount,
+        note: noteText,
+        timestamp: new Date().toISOString()
+      };
+
+      appState.transactions.unshift(newTx);
+      saveState();
+      renderAll();
+
+      const totalSpentInCat = getCategorySpent(category.id);
+      const remainingInCat = formatNum(category.budget - totalSpentInCat);
+
+      amountInput.value = '';
+      noteInput.value = '';
+      amountInput.blur();
+
+      const shortCatName = category.name.split('(')[0].trim();
+      if (remainingInCat > 0) {
+        showSmartToast(
+          `تم خصم ${formatNum(amount)} ر.س من ${shortCatName} — المتبقي لك الآن ${remainingInCat} ر.س.`,
+          'success'
+        );
+      } else if (remainingInCat === 0) {
+        showSmartToast(
+          `تم خصم ${formatNum(amount)} ر.س من ${shortCatName} — استهلكت ميزانية البند بالكامل (المتبقي 0 ر.س).`,
+          'warning'
+        );
+      } else {
+        showSmartToast(
+          `تم خصم ${formatNum(amount)} ر.س من ${shortCatName} — تنبيه: تجاوزت ميزانية البند بـ ${Math.abs(remainingInCat)} ر.س.`,
+          'danger'
+        );
+      }
+    }
+
+    /**
+     * حذف عملية مسجلة بالخطأ وإعادة رصيدها تلقائياً
+     */
+    function deleteTransaction(txId) {
+      const txIndex = appState.transactions.findIndex(t => t.id === txId);
+      if (txIndex === -1) return;
+
+      const deletedTx = appState.transactions[txIndex];
+      const category = appState.categories.find(c => c.id === deletedTx.categoryId);
+
+      appState.transactions.splice(txIndex, 1);
+      saveState();
+      renderAll();
+
+      if (category) {
+        const remaining = formatNum(category.budget - getCategorySpent(category.id));
+        const shortCatName = category.name.split('(')[0].trim();
+        showSmartToast(
+          `تم حذف العملية وإرجاع ${formatNum(deletedTx.amount)} ر.س — المتبقي الآن في ${shortCatName}: ${remaining} ر.س`,
+          'info'
+        );
+      }
+    }
+
+    /**
+     * حساب وعرض التحليلات المالية والتقديرات العامة في القائمة اليمنى
+     */
+    function renderAnalyticsSidebar() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const currentDay = Math.max(1, now.getDate());
+      const daysRemaining = Math.max(1, daysInMonth - currentDay + 1);
+
+      const totalAllocated = appState.categories.reduce((sum, c) => sum + Number(c.budget), 0);
+      const totalSpent = appState.transactions.reduce((sum, t) => sum + Number(t.amount), 0);
+      const remainingBudget = Math.max(0, totalAllocated - totalSpent);
+      const surplus = appState.income - totalAllocated;
+
+      // 1. معدل الصرف اليومي والحد الآمن
+      const dailyAvg = totalSpent / currentDay;
+      const safeDaily = remainingBudget / daysRemaining;
+
+      document.getElementById('dailyAvgSpent').textContent = formatNum(dailyAvg);
+      document.getElementById('safeDailyLimit').textContent = formatNum(safeDaily);
+
+      // 2. التقدير العام لنهاية الشهر
+      const projectedSpend = dailyAvg * daysInMonth;
+      const projectedSurplus = appState.income - projectedSpend;
+
+      document.getElementById('projectedMonthSpend').textContent = formatNum(projectedSpend);
+      const projNoteEl = document.getElementById('projectedSurplusNote');
+      if (projectedSurplus >= 0) {
+        projNoteEl.className = 'text-[11px] text-[#1E564A] mt-1 block';
+        projNoteEl.textContent = `فائض متوقع: ${formatNum(projectedSurplus)} ر.س`;
+      } else {
+        projNoteEl.className = 'text-[11px] text-[#9E3B3B] mt-1 block';
+        projNoteEl.textContent = `عجز متوقع: ${formatNum(Math.abs(projectedSurplus))} ر.س`;
+      }
+
+      // 3. مؤشر الصحة المالية
+      const healthBox = document.getElementById('healthStatusBox');
+      const healthBadge = document.getElementById('healthBadge');
+      const healthDesc = document.getElementById('healthDescription');
+      const consumptionRatio = totalAllocated > 0 ? (totalSpent / totalAllocated) : 0;
+
+      if (totalSpent > totalAllocated || surplus < 0) {
+        healthBox.className = 'rounded-2xl p-4 bg-[#FAF3F3] border border-[#EAD4D4] space-y-2';
+        healthBadge.className = 'px-2.5 py-0.5 rounded-full text-xs bg-[#9E3B3B] text-white';
+        healthBadge.textContent = 'يحتاج انتباه';
+        healthDesc.textContent = 'تجاوزت الميزانية المخصصة لهذا الشهر؛ يُنصح بتقليل المصاريف غير الضرورية للحفاظ على ادخارك.';
+      } else if (consumptionRatio > 0.75 && currentDay < daysInMonth * 0.65) {
+        healthBox.className = 'rounded-2xl p-4 bg-[#FAF9F6] border border-[#DFDDD4] space-y-2';
+        healthBadge.className = 'px-2.5 py-0.5 rounded-full text-xs bg-[#24594E] text-white';
+        healthBadge.textContent = 'وتيرة مرتفعة';
+        healthDesc.textContent = `استهلكت ${Math.round(consumptionRatio * 100)}% من ميزانيتك مبكراً؛ حاول الالتزام بالحد اليومي الآمن (${formatNum(safeDaily)} ر.س).`;
+      } else {
+        healthBox.className = 'rounded-2xl p-4 bg-[#F2F6F4] border border-[#DCE7E3] space-y-2';
+        healthBadge.className = 'px-2.5 py-0.5 rounded-full text-xs bg-[#133E35] text-white';
+        healthBadge.textContent = 'متوازن ومستقر';
+        healthDesc.textContent = 'أداؤك المالي هادئ ومنضبط؛ استهلاكك ضمن الحدود الآمنة وفائضك الادخاري محفوظ.';
+      }
+
+      // 4. تقدير طلعات الخميس والجمعة القادمة
+      let remainingWeekendDays = 0;
+      for (let d = currentDay; d <= daysInMonth; d++) {
+        const dayOfWeek = new Date(year, month, d).getDay();
+        if (dayOfWeek === 4 || dayOfWeek === 5) {
+          remainingWeekendDays++;
+        }
+      }
+      const hangoutsCat = appState.categories.find(c => c.id === 'hangouts');
+      const hangoutsRemaining = hangoutsCat ? Math.max(0, hangoutsCat.budget - getCategorySpent('hangouts')) : 0;
+      const effectiveOutings = Math.max(1, remainingWeekendDays);
+      const perOutingAllowance = hangoutsRemaining / effectiveOutings;
+
+      document.getElementById('remainingWeekendsCount').textContent =
+        remainingWeekendDays > 0 ? `${remainingWeekendDays} أيام ويكند` : 'نهاية الشهر';
+
+      const weekendTextEl = document.getElementById('weekendAllowanceText');
+      if (hangoutsRemaining <= 0) {
+        weekendTextEl.innerHTML = `استهلكت ميزانية الطلعات بالكامل لهذا الشهر (المتبقي <span class="text-[#9E3B3B]">0 ر.س</span>).`;
+      } else if (remainingWeekendDays > 0) {
+        weekendTextEl.innerHTML = `متبقي لك <span class="text-[#133E35] underline decoration-[#133E35]/30">${formatNum(hangoutsRemaining)} ر.س</span> في الطلعات؛ تقدر تصرف بمعدل <span class="text-[#133E35] underline decoration-[#133E35]/30">${formatNum(perOutingAllowance)} ر.س</span> لكل يوم خميس أو جمعة قادم.`;
+      } else {
+        weekendTextEl.innerHTML = `متبقي لك <span class="text-[#133E35] underline decoration-[#133E35]/30">${formatNum(hangoutsRemaining)} ر.س</span> في بند الطلعات لبقية أيام الشهر.`;
+      }
+
+      // 5. نسبة كل بند من إجمالي الدخل
+      document.getElementById('sidebarIncomeRef').textContent = formatNum(appState.income);
+      const breakdownEl = document.getElementById('sidebarCategoryBreakdown');
+      breakdownEl.innerHTML = appState.categories.map(cat => {
+        const spent = getCategorySpent(cat.id);
+        const incomePct = appState.income > 0 ? Math.round((cat.budget / appState.income) * 100) : 0;
+        const catProgress = cat.budget > 0 ? Math.min(100, Math.round((spent / cat.budget) * 100)) : 0;
+        const shortName = cat.name.split('(')[0].trim();
+
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-[#1D2B27] flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full" style="background-color: ${cat.color};"></span>
+                ${shortName}
+              </span>
+              <span class="text-[#667570]">${incomePct}% من الدخل</span>
+            </div>
+            <div class="w-full h-1.5 bg-[#EFECE6] rounded-full overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-300" style="width: ${catProgress}%; background-color: ${cat.color};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 6. النصيحة الختامية والتقدير العام
+      document.getElementById('daysLeftInMonthText').textContent = `${daysRemaining} يوم`;
+      document.getElementById('targetSavingsSidebar').textContent = `${formatNum(Math.max(0, surplus))} ر.س`;
+
+      const mobileTeaser = document.getElementById('mobileAnalyticsTeaser');
+      if (mobileTeaser) {
+        mobileTeaser.textContent = `الحد اليومي الآمن: ${formatNum(safeDaily)} ر.س • المتاح للطلعة: ${formatNum(perOutingAllowance)} ر.س`;
+      }
+    }
+
+    /**
+     * نسخ تقرير الشهر نصياً
+     */
+    function copyMonthlyReport() {
+      const totalAllocated = appState.categories.reduce((sum, c) => sum + Number(c.budget), 0);
+      const totalSpent = appState.transactions.reduce((sum, t) => sum + Number(t.amount), 0);
+      const surplus = appState.income - totalAllocated;
+
+      let lines = [
+        `تقرير مصروفات عادل الزغيبي`,
+        `──────────────────`,
+        `الدخل الشهري: ${formatNum(appState.income)} ر.س`,
+        `إجمالي المصروف: ${formatNum(totalSpent)} ر.س`,
+        `الفائض / الادخار: ${formatNum(surplus)} ر.س`,
+        ``,
+        `تفاصيل البنود:`
+      ];
+
+      appState.categories.forEach(cat => {
+        const spent = getCategorySpent(cat.id);
+        const rem = formatNum(cat.budget - spent);
+        const shortName = cat.name.split('(')[0].trim();
+        lines.push(`• ${shortName}: صرفت ${formatNum(spent)} من ${formatNum(cat.budget)} ر.س (المتبقي: ${rem} ر.س)`);
+      });
+
+      copyTextFallback(lines.join('\n'), 'تم نسخ ملخص التقرير الشهري بنجاح.');
+    }
+
+    /**
+     * دالة نسخ نص موثوقة
+     */
+    function copyTextFallback(text, successMessage) {
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.style.position = 'fixed';
+      textArea.style.opacity = '0';
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+
+      try {
+        document.execCommand('copy');
+        showSmartToast(successMessage, 'info');
+      } catch (err) {
+        showSmartToast('تعذر النسخ التلقائي، يرجى النسخ يدوياً.', 'warning');
+      }
+      document.body.removeChild(textArea);
+    }
+
+    /**
+     * إدارة النسخ الاحتياطي للبيانات
+     */
+    function openBackupModal() {
+      const modal = document.getElementById('backupModal');
+      const field = document.getElementById('backupDataField');
+      field.value = JSON.stringify(appState);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBackupModal() {
+      const modal = document.getElementById('backupModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyBackupCode() {
+      const field = document.getElementById('backupDataField');
+      field.value = JSON.stringify(appState);
+      copyTextFallback(field.value, 'تم نسخ كود النسخة الاحتياطية! احفظه في الملاحظات عندك.');
+    }
+
+    function restoreBackupCode() {
+      const raw = document.getElementById('backupDataField').value.trim();
+      if (!raw) {
+        showSmartToast('الرجاء لصق كود النسخة الاحتياطية أولاً.', 'warning');
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.categories) && Array.isArray(parsed.transactions)) {
+          parsed.categories = parsed.categories.map(cat => ({
+            ...cat,
+            color: MONOCHROME_GREEN_SHADES[cat.id] || '#133E35'
+          }));
+          appState = parsed;
+          saveState();
+          renderAll();
+          closeBackupModal();
+          showSmartToast('تمت استعادة بياناتك ومصاريفك بنجاح!', 'success');
+        } else {
+          showSmartToast('صيغة الكود غير صحيحة، تأكد من نسخ الكود كاملاً.', 'danger');
+        }
+      } catch (e) {
+        showSmartToast('تعذر قراءة الكود، تأكد من صحته.', 'danger');
+      }
+    }
+
+    /**
+     * عرض تنبيه ذكي عائم أعلى الشاشة
+     */
+    let toastTimeout;
+    function showSmartToast(message, type = 'success') {
+      const container = document.getElementById('smartToastContainer');
+      clearTimeout(toastTimeout);
+
+      const styles = {
+        success: 'bg-[#133E35] text-[#F8F7F3] border-[#24594E]',
+        info: 'bg-[#1E564A] text-[#F8F7F3] border-[#2D6E60]',
+        warning: 'bg-[#24594E] text-[#F8F7F3] border-[#387A6C]',
+        danger: 'bg-[#9E3B3B] text-white border-[#B85050]'
+      };
+
+      container.innerHTML = `
+        <div class="animate-toast pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl shadow-lg border ${styles[type] || styles.success}">
+          <span class="w-2 h-2 rounded-full bg-white/80 shrink-0"></span>
+          <p class="text-xs sm:text-sm leading-snug">${message}</p>
+        </div>
+      `;
+
+      toastTimeout = setTimeout(() => {
+        container.innerHTML = '';
+      }, 5000);
+    }
+
+    /**
+     * رسم وتحديث الملخص العلوي والشريط المقسم
+     */
+    function renderSummary() {
+      const totalAllocated = appState.categories.reduce((sum, c) => sum + Number(c.budget), 0);
+      const totalSpent = appState.transactions.reduce((sum, t) => sum + Number(t.amount), 0);
+      const totalRemainingBudget = totalAllocated - totalSpent;
+      const surplus = appState.income - totalAllocated;
+
+      document.getElementById('incomeInput').value = appState.income;
+      document.getElementById('summaryAllocated').textContent = formatNum(totalAllocated);
+      document.getElementById('summarySpent').textContent = formatNum(totalSpent);
+      document.getElementById('summaryRemaining').textContent = formatNum(totalRemainingBudget);
+      document.getElementById('summarySurplus').textContent = formatNum(surplus);
+
+      const internetCat = appState.categories.find(c => c.id === 'internet');
+      if (internetCat) {
+        const quickBtn = document.getElementById('quickInternetBtn');
+        quickBtn.innerHTML = `<span>⚡</span><span>خصم النت (${formatNum(internetCat.budget)} ر.س)</span>`;
+      }
+
+      const surplusCard = document.getElementById('surplusCard');
+      const surplusLabel = document.getElementById('surplusLabel');
+      const surplusValueWrap = document.getElementById('surplusValueWrap');
+
+      if (surplus >= 0) {
+        surplusCard.className = 'bg-[#E8F0EE] rounded-2xl p-4 border border-[#D2E2DD] transition-colors';
+        surplusLabel.className = 'text-xs text-[#133E35] mb-1';
+        surplusLabel.textContent = 'صافي الفائض / الادخار';
+        surplusValueWrap.className = 'text-xl sm:text-2xl text-[#133E35]';
+      } else {
+        surplusCard.className = 'bg-[#FAF3F3] rounded-2xl p-4 border border-[#EAD4D4] transition-colors';
+        surplusLabel.className = 'text-xs text-[#9E3B3B] mb-1';
+        surplusLabel.textContent = 'عجز عن الدخل الشهري';
+        surplusValueWrap.className = 'text-xl sm:text-2xl text-[#9E3B3B]';
+      }
+
+      const allocPercent = appState.income > 0 ? Math.round((totalAllocated / appState.income) * 100) : 0;
+      document.getElementById('totalRatioText').textContent = `مخصص ${allocPercent}% من الدخل`;
+
+      const stackedBar = document.getElementById('stackedBudgetBar');
+      const legendContainer = document.getElementById('legendContainer');
+
+      if (totalAllocated <= 0) {
+        stackedBar.innerHTML = '';
+        legendContainer.innerHTML = '';
+        return;
+      }
+
+      stackedBar.innerHTML = appState.categories.map(cat => {
+        const pct = (cat.budget / totalAllocated) * 100;
+        return `<div style="width: ${pct}%; background-color: ${cat.color};" class="h-full transition-all duration-300 first:rounded-r-full last:rounded-l-full" title="${cat.name}: ${cat.budget} ر.س (${Math.round(pct)}%)"></div>`;
+      }).join('');
+
+      legendContainer.innerHTML = appState.categories.map(cat => {
+        const pct = Math.round((cat.budget / totalAllocated) * 100);
+        const shortName = cat.name.split('(')[0].trim();
+        return `
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color: ${cat.color};"></span>
+            <span>${shortName} (${pct}%)</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * رسم بطاقات الفئات الأربع التفصيلية
+     */
+    function renderCategories() {
+      const container = document.getElementById('categoriesContainer');
+      const totalAllocated = appState.categories.reduce((sum, c) => sum + Number(c.budget), 0);
+
+      container.innerHTML = appState.categories.map(cat => {
+        const spent = getCategorySpent(cat.id);
+        const remaining = formatNum(cat.budget - spent);
+        const sharePct = totalAllocated > 0 ? Math.round((cat.budget / totalAllocated) * 100) : 0;
+        
+        const consumedPct = cat.budget > 0 ? Math.min(100, Math.round((spent / cat.budget) * 100)) : (spent > 0 ? 100 : 0);
+        const remainingPct = Math.max(0, 100 - consumedPct);
+
+        let progressBarColor = cat.color;
+        let remainingBadgeClass = 'bg-[#F2F6F4] text-[#133E35] border-[#DCE7E3]';
+        let remainingStatusText = 'متبقي لك';
+
+        if (remaining < 0) {
+          progressBarColor = '#9E3B3B';
+          remainingBadgeClass = 'bg-[#FAF3F3] text-[#9E3B3B] border-[#EAD4D4]';
+          remainingStatusText = 'تجاوزت الحد بـ';
+        } else if (remaining === 0 && cat.budget > 0) {
+          progressBarColor = '#B8C2BE';
+          remainingBadgeClass = 'bg-[#FAF9F6] text-[#667570] border-[#E5E3DC]';
+          remainingStatusText = 'الرصيد مكتمل';
+        }
+
+        return `
+          <div class="calm-card rounded-3xl p-5 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${cat.color};"></span>
+                  <div>
+                    <h3 class="text-[#133E35] text-base leading-snug">${cat.name}</h3>
+                    <p class="text-xs text-[#667570] mt-0.5">${cat.subtitle}</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-xs text-[#667570]">${sharePct}%</span>
+                  <span class="text-sm text-[#133E35] bg-[#FAF9F6] border border-[#EAE8E1] px-2.5 py-1 rounded-xl">${formatNum(cat.budget)} ر.س</span>
+                </div>
+              </div>
+
+              <!-- شريط التمرير لتعديل ميزانية البند -->
+              <div class="mt-4 flex items-center gap-3">
+                <input
+                  type="range"
+                  class="calm-slider flex-1"
+                  min="0"
+                  max="${Math.max(cat.maxSlider, cat.budget)}"
+                  step="${cat.step}"
+                  value="${cat.budget}"
+                  oninput="updateCategoryBudget('${cat.id}', this.value)"
+                />
+                <div class="flex items-center bg-[#FAF9F6] border border-[#E5E3DC] rounded-xl px-2.5 py-1 w-24">
+                  <input
+                    type="number"
+                    inputmode="decimal"
+                    min="0"
+                    step="${cat.step}"
+                    value="${cat.budget}"
+                    onchange="updateCategoryBudget('${cat.id}', this.value)"
+                    class="w-full bg-transparent text-left text-[#133E35] focus:outline-none"
+                  />
+                  <span class="text-[11px] text-[#667570] mr-1">ر.س</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- صندوق المتبقي وشريط الاستهلاك -->
+            <div class="pt-3 border-t border-[#EFECE6] space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-xs text-[#667570]">
+                  المصروف: <span class="text-[#1D2B27]">${formatNum(spent)} ر.س</span>
+                  <span>(${consumedPct}%)</span>
+                </div>
+
+                <div class="px-3 py-1.5 rounded-xl border ${remainingBadgeClass} flex items-center gap-1.5">
+                  <span class="text-xs">${remainingStatusText}:</span>
+                  <span class="text-base">${formatNum(Math.abs(remaining))} ر.س</span>
+                </div>
+              </div>
+
+              <div class="w-full h-2 bg-[#EFECE6] rounded-full overflow-hidden">
+                <div
+                  class="h-full rounded-full transition-all duration-300"
+                  style="width: ${remaining >= 0 ? remainingPct : 100}%; background-color: ${progressBarColor};"
+                ></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * رسم سجل العمليات المسجلة
+     */
+    function renderTransactions() {
+      const listContainer = document.getElementById('transactionsList');
+      const countBadge = document.getElementById('transactionsCountBadge');
+      const txs = appState.transactions;
+
+      countBadge.textContent = `${txs.length} ${txs.length === 1 ? 'عملية' : txs.length >= 2 && txs.length <= 10 ? 'عمليات' : 'عملية'}`;
+
+      if (txs.length === 0) {
+        listContainer.innerHTML = `
+          <div class="py-10 text-center space-y-2">
+            <div class="w-12 h-12 rounded-2xl bg-[#FAF9F6] text-[#667570] border border-[#EAE8E1] mx-auto flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+              </svg>
+            </div>
+            <p class="text-sm text-[#1D2B27]">ما سجلت أي مصروف للحين</p>
+            <p class="text-xs text-[#667570]">جرّب تسجل أول مصروف من النموذج فوق وراح يظهر هنا فوراً</p>
+          </div>
+        `;
+        return;
+      }
+
+      listContainer.innerHTML = txs.map(tx => {
+        const cat = appState.categories.find(c => c.id === tx.categoryId) || {
+          name: 'بند محذوف',
+          color: '#667570'
+        };
+        const shortCatName = cat.name.split('(')[0].trim();
+
+        const dateObj = new Date(tx.timestamp);
+        const formattedDate = dateObj.toLocaleDateString('ar-SA', {
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric'
+        });
+        const formattedTime = dateObj.toLocaleTimeString('ar-SA', {
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+
+        return `
+          <div class="py-3.5 flex items-center justify-between gap-3 group hover:bg-[#FAF9F6] px-2 rounded-2xl transition">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${cat.color};"></span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-sm text-[#1D2B27] truncate">${escapeHTML(tx.note)}</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-lg bg-[#F2F6F4] border border-[#DCE7E3] text-[#133E35]">${shortCatName}</span>
+                </div>
+                <p class="text-xs text-[#667570] mt-0.5">${formattedDate} • ${formattedTime}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="text-sm sm:text-base text-[#9E3B3B]">-${formatNum(tx.amount)} ر.س</span>
+              <button
+                onclick="deleteTransaction('${tx.id}')"
+                title="حذف العملية وإرجاع المبلغ"
+                class="p-2 rounded-xl text-[#667570] hover:text-[#9E3B3B] hover:bg-[#FAF3F3] active:scale-95 transition"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    /**
+     * النوافذ المنبثقة
+     */
+    function openSafariGuideModal() {
+      const modal = document.getElementById('safariGuideModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSafariGuideModal() {
+      const modal = document.getElementById('safariGuideModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openResetModal() {
+      const modal = document.getElementById('resetModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('resetModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmNewMonth() {
+      appState.transactions = [];
+      saveState();
+      renderAll();
+      closeResetModal();
+      showSmartToast('تم تصفير مصروفات الشهر بنجاح! ميزانيتك جاهزة لشهر جديد.', 'success');
+    }
+
+    function renderAll() {
+      renderSummary();
+      renderCategories();
+      renderTransactions();
+      renderAnalyticsSidebar();
+    }
+
+    /**
+     * إدارة التبديل بين الخلفية النهارية الهادئة (#EEF2F0) والخلفية الليلية الهادئة (#0D1B18)
+     */
+    const THEME_STORAGE_KEY = 'adel_alzughaibi_theme_mode';
+
+    function applyCalmTheme(mode) {
+      const htmlEl = document.documentElement;
+      const metaTheme = document.getElementById('themeColorMeta');
+      const iconEl = document.getElementById('themeToggleIcon');
+      const labelEl = document.getElementById('themeToggleLabel');
+
+      if (mode === 'dark') {
+        htmlEl.classList.add('dark-theme');
+        if (metaTheme) metaTheme.setAttribute('content', '#0D1B18');
+        if (iconEl) iconEl.textContent = '☀️';
+        if (labelEl) labelEl.textContent = 'وضع نهاري';
+      } else {
+        htmlEl.classList.remove('dark-theme');
+        if (metaTheme) metaTheme.setAttribute('content', '#EEF2F0');
+        if (iconEl) iconEl.textContent = '🌙';
+        if (labelEl) labelEl.textContent = 'وضع ليلي';
+      }
+    }
+
+    function toggleCalmTheme() {
+      const isDark = document.documentElement.classList.contains('dark-theme');
+      const nextMode = isDark ? 'light' : 'dark';
+      localStorage.setItem(THEME_STORAGE_KEY, nextMode);
+      applyCalmTheme(nextMode);
+      showSmartToast(
+        nextMode === 'dark'
+          ? 'تم التبديل إلى الخلفية الليلية الهادئة لراحة عينك.'
+          : 'تم التبديل إلى الخلفية النهارية الهادئة.',
+        'info'
+      );
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || 'light';
+      applyCalmTheme(savedTheme);
+      setupIOSPWA();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
